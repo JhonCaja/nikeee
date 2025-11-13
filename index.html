@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nike Product Card</title>
+   <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="card">
+        <!-- Logo Nike (Imagen de ejemplo, usar una URL real o SVG) -->
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" alt="Nike Logo" class="nike-logo">
+
+        <!-- Icono de Usuario (SVG para ser teñido de rojo) -->
+        <div class="user-icon">
+            <!-- Icono de persona, fill: red se aplica por CSS -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+                <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+                <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"/>
+            </svg>
+        </div>
+        
+        <!-- Círculos decorativos -->
+        <div class="circle c1"></div>
+        <div class="circle c2"></div>
+        <div class="circle c3"></div>
+        <div class="circle c4"></div>
+
+        <!-- Zapatilla (Placeholder Image) -->
+        <img src="rojo.png" alt="Zapatilla de deporte" class="shoe">
+
+        <!-- BOTÓN CON ANIMACIÓN DE SWIPE -->
+        <div class="button">
+            <div class="circle-btn"></div>
+            <span>EMPECEMOS</span>
+        </div>
+    </div>
+    
+    <!-- Script para la funcionalidad del botón -->
+   <!-- Script para la funcionalidad del botón -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const button = document.querySelector('.button');
+    const destinationURL = 'vista2.html'; // ✅ Aquí pones tu destino
+
+    button.addEventListener('click', () => {
+        // 1. Inicia la animación de deslizamiento
+        button.classList.add('swiped');
+
+        // 2. Espera a que termine la animación (400ms) antes de navegar
+        setTimeout(() => {
+            // Solo navega si la URL no es el placeholder
+            if (destinationURL !== '#') {
+                window.location.href = destinationURL;
+            } else {
+                console.log("Navegación simulada: El botón fue presionado y la animación terminó.");
+
+                // Opcional: quitar la clase 'swiped' después de un tiempo
+                setTimeout(() => {
+                    button.classList.remove('swiped');
+                }, 500);
+            }
+        }, 400);
+    });
+});
+</script>
+
+</body>
+</html>

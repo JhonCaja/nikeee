@@ -1,0 +1,262 @@
+ /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        /* ======== TARJETA ROJA PRINCIPAL ======== */
+        .card {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: #d32b2b;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ======== LOGO E ICONO ======== */
+        .nike-logo {
+            position: absolute;
+            top: 3%;
+            left: 4%;
+            width: 50px; /* Ancho fijo es más simple que vw + min/max */
+            filter: brightness(0) invert(1);
+            z-index: 5;
+        }
+
+        .user-icon {
+            position: absolute;
+            top: 3%;
+            right: 4%;
+            width: 40px; /* Ancho fijo para el ícono */
+            height: 40px;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .user-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: rgb(245, 3, 3); /* Lo pongo blanco para que se vea, rojo no se veía */
+        }
+
+        /* ======== CÍRCULOS ======== */
+        .circle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            z-index: 1; 
+        }
+
+        /* ---- CÍRCULOS MÓVIL (con límites) ---- */
+        .c1 {
+            width: 80vw;
+            height: 80vw;
+            max-width: 450px; /* <-- CAMBIO: Límite para que no crezca sin control */
+            max-height: 450px;
+            top: -10vw;
+            right: -30vw;
+        }
+
+        .c2 {
+            width: 25vw;
+            height: 25vw;
+            max-width: 150px; /* <-- CAMBIO: Límite */
+            max-height: 150px;
+            top: 18%;
+            left: 20%;
+        }
+
+        .c3 {
+            width: 80vw;
+            height: 80vw;
+            max-width: 500px; /* <-- CAMBIO: Límite */
+            max-height: 500px;
+            bottom: 20%;
+            left: -30vw;
+        }
+
+        .c4 {
+            width: 25vw;
+            height: 25vw;
+            max-width: 150px; /* <-- CAMBIO: Límite */
+            max-height: 150px;
+            bottom: 15%;
+            right: 36%;
+        }
+
+        /* ======== ZAPATILLA ======== */
+        .shoe {
+            position: absolute;
+            top: 33%;
+            left: 20%;
+            width: 80vw; /* Esto está bien porque... */
+            max-width: 800px; /* ...tiene un max-width. ¡Perfecto! */
+            transform: rotate(25deg);
+            filter: drop-shadow(-8px 20px 25px rgb(0, 0, 0));
+            z-index: 3;
+            /* Usamos una imagen de placeholder para que se vea */
+            content: '';
+            display: block;
+            
+            min-height: 200px; /* Placeholder */
+            border-radius: 20px; /* Placeholder */
+            opacity: 0.; /* Placeholder */
+        }
+
+        /* ======== BOTÓN ======== */
+        .button {
+            position: absolute;
+            bottom: 2%;
+            left: 50%;
+            
+            transform: translateX(-50%);
+            
+            width: 95vw;
+            max-width: 700px; /* Esto está bien */
+            
+            /* --- CAMBIO: de 'vh' a 'px' --- */
+            height: 65px; 
+            max-height: 65px; /* Aseguramos la altura */
+            
+            background: #fff;
+            border: 2px solid #d32b2b;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 3px 5px 15px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            
+            transition: background-color 1s ease, border-color 1s ease; 
+            z-index: 10;
+        }
+
+        .circle-btn {
+            position: absolute;
+            left: 1%;
+            
+            /* --- CAMBIO: de '%' a 'px' --- */
+            /* Ya no depende del ancho del botón, tiene tamaño fijo */
+            width: 55px;
+            height: 55px; 
+            /* Centrado vertical */
+            top: 50%;
+            transform: translateY(-50%);
+
+            background: #d32b2b;
+            border-radius: 50%;
+            
+            transition: transform 1s ease; 
+        }
+
+        .button span {
+            font-weight: 600;
+            color: #000;
+            font-size: clamp(16px, 2.5vw, 24px); /* clamp() aquí está perfecto */
+            letter-spacing: 1px;
+            z-index: 2;
+        }
+
+        /* 🚀 ESTADO 'SWIPED' (Al hacer clic) */
+        .button.swiped {
+            background-color: #d32b2b;
+            border-color: #d32b2b; 
+        }
+
+        .button.swiped .circle-btn {
+            transform: translateY(-50%) translateX(1000%); /* Ajustado para que salga de la pantalla */
+        }
+
+        .button.swiped span {
+            color: white; 
+            transition: color 0.4s ease 0.1s;
+        }
+        
+        /* ======== MEDIA QUERIES PARA PC (Adaptación de Diseño) ======== */
+
+        @media (min-width: 1025px) {
+            
+            /* -- ZAPATILLA: Mover al centro y reducir tamaño -- */
+            .shoe {
+                width: 30vw;
+                max-width: 550px; 
+                top: 40%; 
+                left: 50%; 
+                transform: translate(-50%, -50%) rotate(20deg);
+            }
+
+            /* -- CÍRCULOS: Reubicar y reescalar para formato horizontal -- */
+            
+            .c1 {
+                /* Círculo superior derecho */
+                width: 500px; /* <-- CAMBIO: Valor fijo */
+                height: 500px;
+                top: -100px; 
+                right: -100px;
+            }
+
+            .c2 {
+                /* Círculo secundario superior */
+                width: 150px; /* <-- CAMBIO: Valor fijo */
+                height: 150px;
+                top: 15%; 
+                left: 10%;
+            }
+
+            .c3 {
+                /* Círculo inferior izquierdo */
+                width: 700px; /* <-- CAMBIO: Valor fijo */
+                height: 700px;
+                bottom: -200px;
+                left: -200px;
+            }
+
+            .c4 {
+                /* Círculo secundario inferior */
+                width: 200px; /* <-- CAMBIO: Valor fijo */
+                height: 200px;
+                bottom: 20%;
+                right: 15%;
+            }
+            
+            /* -- BOTÓN: Reducir ancho relativo y mantener grande -- */
+            .button {
+                width: 30vw; 
+                max-width: 400px;
+                height: 70px; /* <-- CAMBIO: Valor fijo */
+                max-height: 70px;
+            }
+
+            .circle-btn {
+                /* Ajustamos el tamaño del círculo para el botón de PC */
+                width: 60px;
+                height: 60px;
+            }
+            
+            /* -- LOGO & ÍCONO: Posición fija -- */
+            .nike-logo {
+                top: 45px;
+                left: 50px;
+                width: 60px; /* Un poco más grande en PC */
+            }
+            
+            .user-icon {
+                top: 50px;
+                right: 50px;
+                width: 40px; 
+                height: 40px;
+            }
+        }
